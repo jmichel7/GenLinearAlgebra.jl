@@ -154,7 +154,7 @@ independent_rows(m::AbstractMatrix)=last(echelon!(m*1//1))
 computes  exactly  the  rank  of  `m`.  Not  exported  to not conflict with
 `LinearAlgebra`.
 
-```julia-rep1
+```julia-repl
 julia> hilbert(r)=[1//(n+m) for n in 1:r, m in 1:r];
 
 julia> LinearAlgebra.rank(hilbert(11))
@@ -187,12 +187,12 @@ julia> GenLinearAlgebra.nullspace(m)
   1
   0
 ```
-```julia-rep1
+```julia-repl
 julia> LinearAlgebra.nullspace(m)
 3×1 Matrix{Float64}:
  -0.8944271909999162
   0.4472135954999574
-  3.8000065300241145e-16
+  3.3306690738754696e-16
 ```
 """
 function nullspace(m::AbstractMatrix)
@@ -315,7 +315,7 @@ to  the  block  structure  be  invertible.  This  routine  is  used  in the
 Lusztig-Shoji  algorithm for computing the  Green functions and the example
 below is extracted from the computation of the Green functions for `G₂`.
 
-```julia-rep1
+```julia-repl
 julia> using LaurentPolynomials
 
 julia> @Pol q

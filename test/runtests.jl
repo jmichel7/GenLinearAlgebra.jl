@@ -1,5 +1,5 @@
 # auto-generated tests from julia-repl docstrings
-using Test, GenLinearAlgebra
+using Test, GenLinearAlgebra, LinearAlgebra, LaurentPolynomials
 function mytest(file::String,cmd::String,man::String)
   println(file," ",cmd)
   exec=repr(MIME("text/plain"),eval(Meta.parse(cmd)),context=:limit=>true)
@@ -20,8 +20,20 @@ end
 @test mytest("GenLinearAlgebra.jl","rowspace(m')","2×3 view(::Matrix{Rational{Int64}}, 1:2, :) with eltype Rational{Int64}:\n 1  2  0\n 0  0  1")
 @test mytest("GenLinearAlgebra.jl","m=[1 2;2 4;5 6]","3×2 Matrix{Int64}:\n 1  2\n 2  4\n 5  6")
 @test mytest("GenLinearAlgebra.jl","independent_rows(m)","2-element view(::Vector{Int64}, 1:2) with eltype Int64:\n 1\n 3")
+@test mytest("GenLinearAlgebra.jl","hilbert(r)=[1//(n+m) for n in 1:r, m in 1:r];","nothing")
+@test mytest("GenLinearAlgebra.jl","LinearAlgebra.rank(hilbert(11))","10")
+@test mytest("GenLinearAlgebra.jl","GenLinearAlgebra.rank(hilbert(11))","11")
 @test mytest("GenLinearAlgebra.jl","m=[1 2 5;2 4 6]","2×3 Matrix{Int64}:\n 1  2  5\n 2  4  6")
 @test mytest("GenLinearAlgebra.jl","GenLinearAlgebra.nullspace(m)","3×1 Matrix{Rational{Int64}}:\n -2\n  1\n  0")
+@test mytest("GenLinearAlgebra.jl","LinearAlgebra.nullspace(m)","3×1 Matrix{Float64}:\n -0.8944271909999162\n  0.4472135954999574\n  3.3306690738754696e-16")
+@test mytest("GenLinearAlgebra.jl","using LaurentPolynomials","nothing")
+@test mytest("GenLinearAlgebra.jl","@Pol q","Pol{Int64}: q")
+@test mytest("GenLinearAlgebra.jl","M=[q^6 q^0 q^3 q^3 q^5+q q^4+q^2; q^0 q^6 q^3 q^3 q^5+q q^4+q^2; q^3 q^3 q^6 q^0 q^4+q^2 q^5+q; q^3 q^3 q^0 q^6 q^4+q^2 q^5+q; q^5+q q^5+q q^4+q^2 q^4+q^2 q^6+q^4+q^2+1 q^5+2*q^3+q; q^4+q^2 q^4+q^2 q^5+q q^5+q q^5+2*q^3+q q^6+q^4+q^2+1]","6×6 Matrix{Pol{Int64}}:\n q⁶     1      q³     q³     q⁵+q        q⁴+q²\n 1      q⁶     q³     q³     q⁵+q        q⁴+q²\n q³     q³     q⁶     1      q⁴+q²       q⁵+q\n q³     q³     1      q⁶     q⁴+q²       q⁵+q\n q⁵+q   q⁵+q   q⁴+q²  q⁴+q²  q⁶+q⁴+q²+1  q⁵+2q³+q\n q⁴+q²  q⁴+q²  q⁵+q   q⁵+q   q⁵+2q³+q    q⁶+q⁴+q²+1")
+@test mytest("GenLinearAlgebra.jl","bb=[[2],[4],[6],[3,5],[1]];","nothing")
+@test mytest("GenLinearAlgebra.jl","L=bigcell_decomposition(M,bb);","nothing")
+@test mytest("GenLinearAlgebra.jl","L[3]","6×6 Matrix{Pol{Int64}}:\n 1    0  0    0    0        0\n q⁻⁶  1  q⁻³  q⁻³  q⁻¹+q⁻⁵  q⁻²+q⁻⁴\n 0    0  1    0    0        0\n q⁻³  0  0    1    q⁻²      q⁻¹\n q⁻¹  0  0    0    1        0\n q⁻²  0  q⁻¹  0    q⁻¹      1")
+@test mytest("GenLinearAlgebra.jl","L[2]","6×6 Matrix{Pol{Int64}}:\n q⁶-q⁴-1+q⁻²  0   0            0     0            0\n 0            q⁶  0            0     0            0\n 0            0   q⁶-q⁴-1+q⁻²  0     0            0\n 0            0   0            q⁶-1  0            0\n 0            0   0            0     q⁶-q⁴-1+q⁻²  0\n 0            0   0            0     0            q⁶-1")
+@test mytest("GenLinearAlgebra.jl","M==prod(L)","true")
 @test mytest("GenLinearAlgebra.jl","M=[1 2 3 4;2 3 4 1;3 4 1 2;4 1 2 3]","4×4 Matrix{Int64}:\n 1  2  3  4\n 2  3  4  1\n 3  4  1  2\n 4  1  2  3")
 @test mytest("GenLinearAlgebra.jl","exterior_power(M,2)","6×6 Matrix{Int64}:\n  -1   -2   -7   -1  -10  -13\n  -2   -8  -10  -10  -12    2\n  -7  -10  -13    1    2    1\n  -1  -10    1  -13    2    7\n -10  -12    2    2    8   10\n -13    2    1    7   10   -1")
 @test mytest("GenLinearAlgebra.jl","permanent([0 1 1 1;1 0 1 1;1 1 0 1;1 1 1 0])","9")
