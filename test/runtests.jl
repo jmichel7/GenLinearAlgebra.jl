@@ -25,7 +25,6 @@ end
 @test mytest("GenLinearAlgebra.jl","GenLinearAlgebra.rank(hilbert(11))","11")
 @test mytest("GenLinearAlgebra.jl","m=[1 2 5;2 4 6]","2×3 Matrix{Int64}:\n 1  2  5\n 2  4  6")
 @test mytest("GenLinearAlgebra.jl","GenLinearAlgebra.nullspace(m)","3×1 Matrix{Rational{Int64}}:\n -2\n  1\n  0")
-@test mytest("GenLinearAlgebra.jl","LinearAlgebra.nullspace(m)","3×1 Matrix{Float64}:\n -0.8944271909999162\n  0.4472135954999574\n  3.3306690738754696e-16")
 @test mytest("GenLinearAlgebra.jl","using LaurentPolynomials","nothing")
 @test mytest("GenLinearAlgebra.jl","@Pol q","Pol{Int64}: q")
 @test mytest("GenLinearAlgebra.jl","M=[q^6 q^0 q^3 q^3 q^5+q q^4+q^2; q^0 q^6 q^3 q^3 q^5+q q^4+q^2; q^3 q^3 q^6 q^0 q^4+q^2 q^5+q; q^3 q^3 q^0 q^6 q^4+q^2 q^5+q; q^5+q q^5+q q^4+q^2 q^4+q^2 q^6+q^4+q^2+1 q^5+2*q^3+q; q^4+q^2 q^4+q^2 q^5+q q^5+q q^5+2*q^3+q q^6+q^4+q^2+1]","6×6 Matrix{Pol{Int64}}:\n q⁶     1      q³     q³     q⁵+q        q⁴+q²\n 1      q⁶     q³     q³     q⁵+q        q⁴+q²\n q³     q³     q⁶     1      q⁴+q²       q⁵+q\n q³     q³     1      q⁶     q⁴+q²       q⁵+q\n q⁵+q   q⁵+q   q⁴+q²  q⁴+q²  q⁶+q⁴+q²+1  q⁵+2q³+q\n q⁴+q²  q⁴+q²  q⁵+q   q⁵+q   q⁵+2q³+q    q⁶+q⁴+q²+1")

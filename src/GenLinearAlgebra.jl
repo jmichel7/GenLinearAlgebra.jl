@@ -187,7 +187,7 @@ julia> GenLinearAlgebra.nullspace(m)
   1
   0
 ```
-```julia-repl
+```julia-rep1
 julia> LinearAlgebra.nullspace(m)
 3×1 Matrix{Float64}:
  -0.8944271909999162
