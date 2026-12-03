@@ -429,7 +429,7 @@ julia> exterior_power(M,2)
 ```
 """
 function exterior_power(A,m)
-  if iszero(m) return [one(A[1,1]);;] end
+  if iszero(m) return [isempty(A) ? one(eltype(A)) : one(A[1,1]);;] end
   basis=combinations(1:size(A,1),m)
   [det_bareiss(A[i,j]) for i in basis, j in basis]
 end
@@ -455,12 +455,14 @@ julia> permanent([1 1 0 1 0 0 0; 0 1 1 0 1 0 0;0 0 1 1 0 1 0; 0 0 0 1 1 0 1;1 0 
 ```
 """
 function permanent(m::AbstractMatrix)
+  n=size(m,1)
+  if n!=size(m,2) error("the matrix should be square") end
+  if n==0 return one(eltype(m)) end
   function permanent(m::AbstractMatrix,i::Int,sums)
     if i>size(m,1) prod(sums;init=one(m[1,1]))
     else permanent(m,i+1,sums)-permanent(m,i+1,sums.+m[i,:])
     end
   end
-  n=size(m,1)
   (-1)^n*permanent(m,1,fill(zero(m[1,1]),n))
 end
 
@@ -504,6 +506,7 @@ function transporter(l1::Vector{<:Matrix}, l2::Vector{<:Matrix})
    error("transporter takes as arguments two vectors of same nonzero length of square matrices all of the same size")
   end
   n=size(l1[1],1)
+  if n==0 return Matrix{eltype(l1[1])}[] end
   M=Vector{eltype(l1[1])}[]
   for i in 1:n, j in 1:n,  m in 1:length(l1)
     v=zero(l1[1])
@@ -619,6 +622,7 @@ return  a matrix `x` such  that `x*m==n`, or `nothing`  when no such matrix
 exists. This is interesting when `m` is not invertible.
 """
 function solutionmat(m,n::AbstractMatrix)
+  if isempty(n) return Matrix{eltype(n*1//1)}(undef,size(n,1),size(m,1)) end
   res=permutedims(reduce(hcat,solutionmat.(Ref(m),eachrow(n))))
   if !any(isnothing,res) res end
 end
