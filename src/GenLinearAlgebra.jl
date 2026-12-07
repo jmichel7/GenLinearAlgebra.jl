@@ -434,6 +434,12 @@ function exterior_power(A,m)
   [det_bareiss(A[i,j]) for i in basis, j in basis]
 end
 
+function permanent_row(m::AbstractMatrix,i::Int,sums)
+  if i>size(m,1) prod(sums;init=one(m[1,1]))
+  else permanent_row(m,i+1,sums)-permanent_row(m,i+1,sums.+m[i,:])
+  end
+end
+
 """
 `permanent(m)`
 
@@ -458,12 +464,7 @@ function permanent(m::AbstractMatrix)
   n=size(m,1)
   if n!=size(m,2) error("the matrix should be square") end
   if n==0 return one(eltype(m)) end
-  function permanent(m::AbstractMatrix,i::Int,sums)
-    if i>size(m,1) prod(sums;init=one(m[1,1]))
-    else permanent(m,i+1,sums)-permanent(m,i+1,sums.+m[i,:])
-    end
-  end
-  (-1)^n*permanent(m,1,fill(zero(m[1,1]),n))
+  (-1)^n*permanent_row(m,1,fill(zero(m[1,1]),n))
 end
 
 """
