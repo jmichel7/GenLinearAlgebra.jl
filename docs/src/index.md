@@ -26,6 +26,6 @@ ratio
 diagconj_elt
 transporter
 bigcell_decomposition
-traces_words_mats
+words_mats
 all_ge_1
 ```
