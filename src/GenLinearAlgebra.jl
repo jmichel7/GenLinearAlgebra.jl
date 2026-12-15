@@ -29,7 +29,7 @@ For more information, look at
 [`diagconj_elt`](@ref),
 [`transporter`](@ref),
 [`bigcell_decomposition`](@ref),
-[`traces_words_mats`](@ref),
+[`words_mats`](@ref),
 [`all_ge_1`](@ref)
 """
 module GenLinearAlgebra
@@ -39,7 +39,7 @@ export echelon!, exterior_power, comatrix, bigcell_decomposition,
   ratio, charpoly, solutionmat, transporter,
   permanent, symmetric_power, diagconj_elt, lnullspace,
   intersect_rowspace, in_rowspace, rowspace, independent_rows,
-  traces_words_mats, all_ge_1
+  words_mats, all_ge_1
 
 """
 `echelon!(m::AbstractMatrix)`
@@ -680,25 +680,24 @@ function diagconj_elt(M::AbstractMatrix, N::AbstractMatrix)
   d
 end
 
-
 """
-`traces_words_mats(mats,words)`
+`words_mats(mats,words)`
 
 given  a list `mats`  of matrices and  a list `words`  of words returns the
-list  of traces of the corresponding products of the matrices. Each subword
-is evaluated only once.
+list  of the corresponding products of the matrices. The point is that each
+subword is evaluated only once.
 
 ```julia-repl
 julia> R=[[-1 -1 0 0; 0 1 0 0; 0 0 1 0; 0 0 0 1], [1 0 0 0; -1 -1 -1 0; 0 0 1 0; 0 0 0 1], [1 0 0 0; 0 1 0 0; 0 -2 -1 -1; 0 0 0 1], [1 0 0 0; 0 1 0 0; 0 0 1 0; 0 0 -1 -1]]; # 17th representation of F4
 
-julia> words=[[], [1,2,3,4,1,2,3,4,1,2,3,4,1,2,3,4,1,2,3,4], [2,3,2,3], [2,1], [1,2,3,4,2,3,2,3,4,3], [1,2,3,4,1,2,3,4,1,2,3,4], [4,3], [1,2,1,3,2,3,1,2,3,4], [1,2,3,4,1,2,3,4,1,2,3,4,1,2,3,4], [1,2,3,4,1,2,3,4], [1,2,3,4], [1], [2,3,2,3,4,3,2,3,4], [1,4,3], [4,3,2], [2,3,2,1,3], [3], [1,2,1,3,2,1,3,2,3], [2,1,4], [3,2,1], [2,4,3,2,3], [1,3], [3,2], [1,2,3,4,1,2,3,4,1,2,3,4,2,3], [1,2,3,4,2,3]];
+julia> words=[Int[], [1,2,3,4,1,2,3,4,1,2,3,4,1,2,3,4,1,2,3,4], [2,3,2,3], [2,1], [1,2,3,4,2,3,2,3,4,3], [1,2,3,4,1,2,3,4,1,2,3,4], [4,3], [1,2,1,3,2,3,1,2,3,4], [1,2,3,4,1,2,3,4,1,2,3,4,1,2,3,4], [1,2,3,4,1,2,3,4], [1,2,3,4], [1], [2,3,2,3,4,3,2,3,4], [1,4,3], [4,3,2], [2,3,2,1,3], [3], [1,2,1,3,2,1,3,2,3], [2,1,4], [3,2,1], [2,4,3,2,3], [1,3], [3,2], [1,2,3,4,1,2,3,4,1,2,3,4,2,3], [1,2,3,4,2,3]];
 
-julia> [traces_words_mats(R,words)] # 17th character of F4
+julia> [tr.(words_mats(R,words))] # 17th character of F4
 1-element Vector{Vector{Int64}}:
  [4, 0, 0, 1, -1, 0, 1, -1, -2, 2  …  0, 2, -2, -1, 1, 0, 0, 2, -2, 0]
 ```
 """
-function traces_words_mats(mats,words)
+function words_mats(mats,words::AbstractVector{<:AbstractVector{<:Integer}})
   dens=map(x->1,mats)
   if all(m->all(x->x isa Rational,m),mats)
     dens=map(m->lcm(denominator.(m)),mats)
@@ -706,13 +705,13 @@ function traces_words_mats(mats,words)
   end
   words=convert.(Vector{Int},words)
   prods=Dict{Vector{Int},eltype(mats)}(Int[]=>mats[1]^0)
-  trace(w)=all(isone,@view dens[w]) ? tr(prods[w]) :
-                                      tr(prods[w])//prod(@view dens[w])
+  res(w)=all(isone,@view dens[w]) ? prods[w] :
+                                    prods[w]//prod(@view dens[w])
   for i in eachindex(mats) prods[[i]]=mats[i] end
   map(words)do w
     i=0
     while haskey(prods,@view w[1:i])
-      if i==length(w) return trace(w) end
+      if i==length(w) return res(w) end
       i+=1
     end
     while i<=length(w)
@@ -720,8 +719,13 @@ function traces_words_mats(mats,words)
       i+=1
     end
 #   println(prod(dens[w])
-    trace(w)
+    res(w)
   end
+end
+
+function words_mats(mats,words::AbstractVector{<:Integer}...)
+  if length(words)==1 return prod(mats[words[1]];init=one(mats[1])) end
+  words_mats(mats,words)
 end
 
 """
